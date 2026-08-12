@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Loader } from "@/components/Loader";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -20,6 +21,7 @@ const notoSans = Noto_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3000"),
   title: {
     template: "%s | Agence Amour",
     default: "Agence Amour - Cameroon's representative of Agenzia Amore",
@@ -112,10 +114,13 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${notoSans.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col text-foreground font-sans">
+        {/* ⭐ Loader appears FIRST, before ANY content */}
+        <Loader />
+        {/* ⭐ ThemeProvider and content load AFTER loader */}
         <ThemeProvider>
-          <div className="max-w-7xl w-full flex flex-col min-h-screen">
+          <div className="w-full flex flex-col min-h-screen">
             <Header />
-            <main className="flex-1 py-8">{children}</main>
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
         </ThemeProvider>
