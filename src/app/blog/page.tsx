@@ -3,6 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
+// ✅ Forces the page to be dynamically rendered on every request (no build-time caching)
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Blog - Agence Amour | International Dating Agency Cameroon",
   description:
@@ -33,8 +36,10 @@ export default async function BlogPage() {
       throw new Error("NEXT_PUBLIC_API_URL is not set!");
     }
 
+    // ✅ Added AbortSignal.timeout(5000) so this doesn't hang forever if Render is sleeping
     const res = await fetch(`${apiUrl}/api/public/articles?t=${Date.now()}`, {
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
 
     if (res.ok) {
