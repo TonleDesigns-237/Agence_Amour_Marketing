@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import SignupForm from "@/components/SignupForm";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 export const metadata: Metadata = {
   title: "Pre-Register - Agence Amour | International Dating Agency Cameroon",
   description:
@@ -23,6 +21,9 @@ export const metadata: Metadata = {
 };
 
 export default function SignupPage() {
+  // ✅ FIX: Read the env var in the Server Component and pass it as a prop
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0a0a]">
       {/* ===== HERO SECTION MATCHING DESIGN ===== */}
@@ -42,8 +43,8 @@ export default function SignupPage() {
       {/* ===== FORM RENDER AREA ===== */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
-          {/* This line actually mounts the form! */}
-          <SignupForm />
+          {/* ✅ FIX: Pass the apiUrl prop */}
+          <SignupForm apiUrl={apiUrl || ""} />
         </div>
       </section>
     </div>

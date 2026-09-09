@@ -20,9 +20,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// ✅ FIX: Define the props interface
+interface SignupFormProps {
+  apiUrl: string;
+}
 
-export default function SignupForm() {
+export default function SignupForm({ apiUrl }: SignupFormProps) {
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -100,7 +103,8 @@ export default function SignupForm() {
     formData.append("cv", cv);
 
     try {
-      const res = await fetch(`${API_URL}/api/public/registrations`, {
+      // ✅ FIX: Use the prop directly instead of the local `API_URL` variable
+      const res = await fetch(`${apiUrl}/api/public/registrations`, {
         method: "POST",
         body: formData,
       });
@@ -260,7 +264,8 @@ export default function SignupForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-1">
                 <label className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-                  Matrimonial Situation
+                  Matrimonial Situation{" "}
+                  <span className="text-[#d41b2b]">*</span>
                 </label>
                 <select
                   value={form.matrimonialSituation}
