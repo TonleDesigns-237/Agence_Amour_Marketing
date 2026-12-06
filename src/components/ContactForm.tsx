@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { Heart, Send, Phone, Mail, User, FileText } from "lucide-react";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  apiUrl: string;
+}
+
+export default function ContactForm({ apiUrl }: ContactFormProps) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -20,7 +24,8 @@ export default function ContactForm() {
     setStatus("submitting");
 
     try {
-      const res = await fetch("http://localhost:4000/api/public/contact", {
+      // ✅ UPDATED: Uses the passed prop instead of hardcoded localhost
+      const res = await fetch(`${apiUrl}/api/public/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

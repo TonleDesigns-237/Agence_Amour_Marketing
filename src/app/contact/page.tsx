@@ -19,6 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  // ✅ FIX: Read the env var and pass it as a prop
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
   return (
     <div className="bg-white dark:bg-black">
       {/* ===== HERO SECTION (Matches About/Services exactly) ===== */}
@@ -69,7 +72,8 @@ export default function ContactPage() {
       {/* Passes the hero background color to the form for a seamless transition */}
       <section className="py-20 px-6 bg-white dark:bg-black">
         <div className="max-w-6xl mx-auto">
-          <ContactForm />
+          {/* ✅ FIX: Pass the apiUrl prop */}
+          <ContactForm apiUrl={apiUrl || ""} />
         </div>
       </section>
     </div>

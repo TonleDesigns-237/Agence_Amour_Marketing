@@ -4,14 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sun, Moon, Heart, ChevronDown, Globe } from "lucide-react";
+import { Menu, X, Sun, Moon, Heart } from "lucide-react";
 import { useTheme } from "next-themes";
-
-const languages = [
-  { code: "en", label: "EN" },
-  { code: "fr", label: "FR" },
-  { code: "it", label: "IT" },
-];
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -23,7 +17,6 @@ const navLinks = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -74,30 +67,6 @@ export function Header() {
 
           {/* Right Side */}
           <div className="flex items-center gap-2 sm:gap-4">
-            {/* Language Switcher - Desktop */}
-            <div className="hidden sm:block relative">
-              <button
-                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-foreground/60 hover:text-brand-red transition-colors uppercase rounded-md hover:bg-muted/50"
-              >
-                <span>EN</span>
-                <ChevronDown className="h-3 w-3" />
-              </button>
-              {langDropdownOpen && (
-                <div className="absolute right-0 mt-1 w-16 bg-background border border-border rounded-md shadow-lg overflow-hidden z-50">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => setLangDropdownOpen(false)}
-                      className="w-full px-3 py-1.5 text-xs font-medium text-foreground/60 hover:text-brand-red hover:bg-muted/50 transition-colors uppercase text-left"
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -117,30 +86,6 @@ export function Header() {
             <Button asChild className="hidden sm:inline-flex btn-preregister">
               <Link href="/signup">Pre-Register Now</Link>
             </Button>
-
-            {/* Language Switcher - Mobile (before hamburger) */}
-            <div className="md:hidden relative">
-              <button
-                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-foreground/60 hover:text-brand-red transition-colors uppercase rounded-md hover:bg-muted/50"
-              >
-                <Globe className="h-4 w-4" />
-                <span className="hidden xs:inline">EN</span>
-              </button>
-              {langDropdownOpen && (
-                <div className="absolute right-0 mt-1 w-16 bg-background border border-border rounded-md shadow-lg overflow-hidden z-50">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => setLangDropdownOpen(false)}
-                      className="w-full px-3 py-1.5 text-xs font-medium text-foreground/60 hover:text-brand-red hover:bg-muted/50 transition-colors uppercase text-left"
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
 
             {/* Mobile Menu Button */}
             <button

@@ -103,7 +103,7 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
     formData.append("cv", cv);
 
     try {
-      // ✅ FIX: Use the prop directly instead of the local `API_URL` variable
+      // ✅ FIX: DO NOT set Content-Type manually for FormData (Causes 1-minute delay)
       const res = await fetch(`${apiUrl}/api/public/registrations`, {
         method: "POST",
         body: formData,
@@ -404,6 +404,9 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
               <strong>original physical copies</strong> of your Passport, ID,
               and CV when you come for your in-person RDV date. The uploaded
               digital copies are for initial profiling only.
+            </p>
+            <p>
+              Please use only valid <strong>email adresses</strong> in the form.
             </p>
           </div>
         </div>

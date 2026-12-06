@@ -65,10 +65,12 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-base">📞</span>
-                <span>+237 6XX XXX XXX</span>
+                <span>+237 688 88 68 16</span>
+                <br />
+                <span>+237 670 02 18 12</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xl">✉</span>
+                <span className="text-2xl">✉</span>
                 <span>contact@love-agency.com</span>
               </div>
             </div>
