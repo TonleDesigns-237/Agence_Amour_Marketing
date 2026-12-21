@@ -457,7 +457,7 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
                   type="text"
                   value={form.salespersonCode}
                   onChange={(e) => update("salespersonCode", e.target.value.toUpperCase())}
-                  placeholder="AMOR-XXXXXXXX"
+                  placeholder="AMOR-0000"
                   className="w-full bg-white dark:bg-black/40 border border-gray-300 dark:border-white/20 rounded-xl px-4 py-3 text-sm uppercase outline-none focus:border-[#d41b2b] text-gray-900 dark:text-white"
                   required
                 />
