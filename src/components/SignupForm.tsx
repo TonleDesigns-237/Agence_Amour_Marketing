@@ -40,12 +40,13 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
     city: "",
     religion: "",
     personalSummary: "",
-    paymentStatus: "postponed",
+    salespersonCode: "",
   });
 
   const [passportPhoto, setPassportPhoto] = useState<File | null>(null);
   const [bodyPhoto, setBodyPhoto] = useState<File | null>(null);
   const [cv, setCv] = useState<File | null>(null);
+  const [paymentProof, setPaymentProof] = useState<File | null>(null);
 
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -88,9 +89,14 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
     }
 
     // Document Check
-    if (!passportPhoto || !bodyPhoto || !cv) {
+    if (!form.salespersonCode.trim()) {
+      setErrorMsg("Salesperson code is required.");
+      setStatus("error");
+      return;
+    }
+    if (!passportPhoto || !bodyPhoto || !cv || !paymentProof) {
       setErrorMsg(
-        "All three documents (Passport photo, Body photo, CV) are required.",
+        "Passport photo, Body photo, CV, and payment proof are required.",
       );
       setStatus("error");
       return;
@@ -101,6 +107,7 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
     formData.append("passportPhoto", passportPhoto);
     formData.append("bodyPhoto", bodyPhoto);
     formData.append("cv", cv);
+    formData.append("paymentProof", paymentProof);
 
     try {
       // ✅ FIX: DO NOT set Content-Type manually for FormData (Causes 1-minute delay)
@@ -125,11 +132,12 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
           city: "",
           religion: "",
           personalSummary: "",
-          paymentStatus: "postponed",
+          salespersonCode: "",
         });
         setPassportPhoto(null);
         setBodyPhoto(null);
         setCv(null);
+        setPaymentProof(null);
         setIsHuman(false);
         setMathAnswer("");
         // Generate new random numbers for the next visitor
@@ -440,38 +448,31 @@ export default function SignupForm({ apiUrl }: SignupFormProps) {
                 </button>
               </div>
             </div>
-            <div className="space-y-3 pt-2">
-              <p className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                Payment Confirmation Status{" "}
-                <span className="text-[#d41b2b]">*</span>
-              </p>
-              <div className="flex flex-col md:flex-row gap-4">
-                <label className="flex items-center gap-3 cursor-pointer flex-1 p-3 border border-gray-300 dark:border-white/20 rounded-xl bg-white dark:bg-black/40 hover:border-[#d41b2b] transition">
-                  <input
-                    type="radio"
-                    name="paymentStatus"
-                    value="paid"
-                    checked={form.paymentStatus === "paid"}
-                    onChange={(e) => update("paymentStatus", e.target.value)}
-                    className="h-4 w-4 text-[#d41b2b] focus:ring-[#d41b2b]"
-                  />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
-                    I have paid
-                  </span>
+            <div className="space-y-4 pt-2">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  Salesperson Code <span className="text-[#d41b2b]">*</span>
                 </label>
-                <label className="flex items-center gap-3 cursor-pointer flex-1 p-3 border border-gray-300 dark:border-white/20 rounded-xl bg-white dark:bg-black/40 hover:border-[#d41b2b] transition">
-                  <input
-                    type="radio"
-                    name="paymentStatus"
-                    value="postponed"
-                    checked={form.paymentStatus === "postponed"}
-                    onChange={(e) => update("paymentStatus", e.target.value)}
-                    className="h-4 w-4 text-[#d41b2b] focus:ring-[#d41b2b]"
-                  />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
-                    Postpone Payment
-                  </span>
+                <input
+                  type="text"
+                  value={form.salespersonCode}
+                  onChange={(e) => update("salespersonCode", e.target.value.toUpperCase())}
+                  placeholder="AMOR-XXXXXXXX"
+                  className="w-full bg-white dark:bg-black/40 border border-gray-300 dark:border-white/20 rounded-xl px-4 py-3 text-sm uppercase outline-none focus:border-[#d41b2b] text-gray-900 dark:text-white"
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  Payment Proof (image or PDF) <span className="text-[#d41b2b]">*</span>
                 </label>
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp,.pdf"
+                  onChange={(e) => setPaymentProof(e.target.files?.[0] || null)}
+                  className="w-full text-xs text-gray-500 file:mr-2 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#d41b2b] file:text-white hover:file:bg-[#b0101e] cursor-pointer"
+                  required
+                />
               </div>
             </div>
           </div>
