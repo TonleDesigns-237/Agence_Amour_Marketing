@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   // ✅ FIX: Read the env var and pass it as a prop
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.love-agency.com";
 
   return (
     <div className="bg-white dark:bg-black">

@@ -29,7 +29,7 @@ export default async function BlogPage() {
   let articles: Article[] = [];
   let errorOccurred = false;
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.love-agency.com";
 
   try {
     if (!apiUrl) {
@@ -131,7 +131,7 @@ export default async function BlogPage() {
                   {article.thumbnail && (
                     <div className="relative w-full h-48 -mt-6 -mx-6 mb-4 overflow-hidden rounded-t-2xl bg-gray-200 dark:bg-gray-800 shrink-0">
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_API_URL}${article.thumbnail}`}
+                        src={`${process.env.NEXT_PUBLIC_API_URL || "https://api.love-agency.com"}${article.thumbnail}`}
                         alt={article.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"

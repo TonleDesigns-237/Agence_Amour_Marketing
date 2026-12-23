@@ -33,7 +33,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.love-agency.com";
 
   try {
     const res = await fetch(`${apiBaseUrl}/api/public/articles/slug/${slug}`, {
@@ -65,7 +65,7 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.love-agency.com";
 
   let article: Article | null = null;
   let connectionError = false;
